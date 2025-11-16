@@ -1,0 +1,274 @@
+/* ===================== GLOBAL RESET ===================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Inter", sans-serif;
+}
+
+body {
+  background: #0d0f11;
+  color: #e9fff4;
+  min-height: 100vh;
+}
+
+
+/* ===================== GLASS NAVBAR ===================== */
+.glass-navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  height: 70px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 0 30px;
+
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(0, 255, 180, 0.25);
+  box-shadow: 0 4px 25px rgba(0, 255, 180, 0.15);
+
+  z-index: 1000;
+}
+
+/* Logo */
+.logo {
+  font-size: 20px;
+  font-weight: 600;
+  color: #9fffe1;
+  text-shadow: 0 0 10px rgba(0, 255, 180, 0.7);
+}
+
+
+/* Navbar menu */
+.nav-menu {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+/* Navbar Buttons */
+.nav-btn {
+  background: rgba(0, 255, 180, 0.10);
+  border: 1px solid rgba(0, 255, 180, 0.4);
+  padding: 10px 18px;
+  border-radius: 12px;
+  color: #b8ffee;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.nav-btn:hover {
+  background: rgba(0, 255, 180, 0.2);
+  box-shadow: 0 0 12px rgba(0, 255, 180, 0.4);
+  transform: translateY(-3px);
+}
+
+
+/* ===================== DROPDOWN ===================== */
+.dropdown {
+  position: relative;
+}
+
+.dropdown-content {
+  position: absolute;
+  top: 48px;
+  left: 0;
+
+  display: none;
+  flex-direction: column;
+
+  min-width: 150px;
+
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(10px);
+
+  border: 1px solid rgba(0, 255, 180, 0.3);
+  border-radius: 10px;
+
+  padding: 8px 0;
+
+  box-shadow: 0 0 12px rgba(0, 255, 180, 0.25);
+}
+
+.dropdown:hover .dropdown-content {
+  display: flex;
+}
+
+.dropdown-content button {
+  background: transparent;
+  border: none;
+  color: #c6fff1;
+  padding: 10px 14px;
+  text-align: left;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.dropdown-content button:hover {
+  background: rgba(0, 255, 180, 0.20);
+}
+
+
+/* ===================== PAGE AREA ===================== */
+.page {
+  display: none;
+  padding: 110px 40px 40px 40px;
+  animation: fadeIn 0.6s ease;
+}
+
+.page.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+
+/* ===================== TITLES ===================== */
+h2 {
+  color: #aaffea;
+  margin-bottom: 20px;
+  text-shadow: 0 0 8px rgba(0, 255, 180, 0.6);
+}
+
+h3 {
+  color: #8fffe0;
+  margin-top: 20px;
+}
+
+
+/* ===================== INPUTS, TEXTAREA ===================== */
+input, textarea, select {
+  width: 100%;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(0,255,180,0.35);
+  border-radius: 12px;
+  padding: 12px;
+  color: #e9fff4;
+  margin-top: 6px;
+  margin-bottom: 18px;
+  font-size: 15px;
+  transition: 0.25s;
+}
+
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: rgba(0,255,180,0.85);
+  background: rgba(255,255,255,0.08);
+  box-shadow: 0 0 12px rgba(0,255,180,0.55);
+}
+
+
+/* ===================== OUTPUT BOX ===================== */
+.output {
+  background: rgba(0,255,180,0.06);
+  border: 1px solid rgba(0,255,180,0.4);
+  border-radius: 12px;
+  padding: 14px;
+  min-height: 45px;
+  color: #b0fff0;
+  font-family: monospace;
+  margin-bottom: 15px;
+}
+
+
+/* ===================== BUTTONS GLOBAL ===================== */
+button {
+  background: rgba(0, 255, 180, 0.20);
+  border: 1px solid rgba(0, 255, 180, 0.55);
+  color: #e9fff4;
+  padding: 12px 18px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 15px;
+  transition: 0.25s;
+}
+
+button:hover {
+  background: rgba(0,255,180,0.30);
+  box-shadow: 0 0 14px rgba(0,255,180,0.5);
+  transform: translateY(-3px);
+}
+
+
+/* Mining Button Special */
+.mine {
+  background: rgba(0, 255, 140, 0.22);
+  border-color: rgba(0, 255, 140, 0.55);
+}
+
+.mine:hover {
+  background: rgba(0, 255, 140, 0.33);
+}
+
+
+/* ===================== WALLET (Consensus) ===================== */
+.wallets {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.wallet {
+  min-width: 240px;
+  flex: 1;
+
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(0,255,180,0.35);
+  padding: 18px;
+  border-radius: 16px;
+
+  backdrop-filter: blur(10px);
+  box-shadow: 0 0 14px rgba(0,255,180,0.25);
+  transition: 0.25s ease;
+}
+
+.wallet:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0 22px rgba(0,255,180,0.45);
+}
+
+.wallet h3 {
+  margin-bottom: 10px;
+  color: #a0ffe8;
+}
+
+
+/* ===================== CHAIN BLOCK ===================== */
+.chain-container {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.chain-block {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(0,255,180,0.35);
+  padding: 16px;
+  border-radius: 14px;
+  min-width: 230px;
+  box-shadow: 0 0 12px rgba(0,255,180,0.25);
+  transition: 0.25s;
+}
+
+.chain-block:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 0 22px rgba(0,255,180,0.55);
+}
+
+
+/* ===================== ABOUT BOX ===================== */
+.about-box {
+  background: rgba(0, 255, 180, 0.05);
+  border: 1px solid rgba(0,255,180,0.35);
+  padding: 20px;
+  border-radius: 16px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 0 12px rgba(0,255,180,0.30);
+}

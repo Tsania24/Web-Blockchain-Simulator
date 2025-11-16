@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Blockchain Simulator - Final NeoMint Edition</title>
+  <link rel="stylesheet" href="style4.css" />
+</head>
+<body>
+
+  <!-- ======================= NAVBAR GLASS ======================= -->
+  <header class="glass-navbar">
+    <div class="nav-left">
+      <div class="logo">⚡ BlockchainLab</div>
+    </div>
+
+    <nav class="nav-menu">
+      <button class="nav-btn" data-tab="home">Home</button>
+
+      <!-- Dropdown Simulasi -->
+      <div class="dropdown">
+        <button class="nav-btn">Simulasi ▾</button>
+        <div class="dropdown-content">
+          <button data-tab="hash">Hash</button>
+          <button data-tab="block">Block</button>
+          <button data-tab="chain">Blockchain</button>
+          <button data-tab="ecc">ECC Signature</button>
+          <button data-tab="consensus">Consensus</button>
+        </div>
+      </div>
+
+      <button class="nav-btn" data-tab="about">About Me</button>
+    </nav>
+  </header>
+
+  <!-- SPACER -->
+  <div style="height: 90px;"></div>
+
+  <!-- ======================= PAGES ======================= -->
+
+  <!-- HOME PAGE -->
+  <section id="page-home" class="page active">
+
+  <!-- HERO -->
+  <div class="hero-box">
+    <div>
+      <div class="hero-title">Selamat Datang di Simulator Blockchain</div>
+      <div class="hero-desc">Mulai jelajahi konsep inti teknologi blockchain secara interaktif.</div>
+    </div>
+
+    <div class="hero-time" id="home-time">
+      ...
+    </div>
+  </div>
+
+  <h3 style="margin-bottom: 14px;">Mulai Belajar</h3>
+
+  <!-- MODULE CARDS -->
+  <div class="module-list">
+
+    <div class="module-card">
+      <div class="module-icon">H</div>
+      <div class="module-title">Hash</div>
+      <div class="module-desc">Pahami fondasi kriptografi SHA-256.</div>
+    </div>
+
+    <div class="module-card">
+      <div class="module-icon">B</div>
+      <div class="module-title">Block</div>
+      <div class="module-desc">Lihat bagaimana data & nonce digabungkan dalam satu blok.</div>
+    </div>
+
+    <div class="module-card">
+      <div class="module-icon">⛓</div>
+      <div class="module-title">Block Chain</div>
+      <div class="module-desc">Pelajari bagaimana blok tersusun secara aman.</div>
+    </div>
+
+    <div class="module-card">
+      <div class="module-icon">🔐</div>
+      <div class="module-title">ECC Signature</div>
+      <div class="module-desc">Coba sistem tanda tangan digital modern.</div>
+    </div>
+
+    <div class="module-card">
+      <div class="module-icon">C</div>
+      <div class="module-title">Konsensus</div>
+      <div class="module-desc">Simulasi proses voting antar node.</div>
+    </div>
+
+  </div>
+
+</section>
+
+  <!-- HASH PAGE -->
+  <section id="page-hash" class="page">
+    <h2>Hash Generator</h2>
+
+    <label>Text Input:</label>
+    <textarea id="hash-input" rows="4"></textarea>
+
+    <label>SHA-256 Hash:</label>
+    <div id="hash-output" class="output"></div>
+  </section>
+
+  <!-- BLOCK PAGE -->
+  <section id="page-block" class="page">
+    <h2>Single Block Simulator</h2>
+
+    <label>Nomor Block:</label>
+    <input id="block-number" type="number" min="0" value="0" />
+
+    <label>Data:</label>
+    <textarea id="block-data" rows="4"></textarea>
+
+    <label>Nonce:</label>
+    <input id="block-nonce" type="text" maxlength="9" />
+
+    <label>Timestamp:</label>
+    <input id="block-timestamp" type="text" readonly />
+
+    <label>Hash:</label>
+    <div id="block-hash" class="output"></div>
+
+    <button id="btn-mine" class="mine">Mine</button>
+
+    <label>Kecepatan Mining:</label>
+    <select id="speed-control">
+      <option value="1">Normal</option>
+      <option value="10">10x Cepat</option>
+      <option value="50">50x Cepat</option>
+    </select>
+
+    <div id="mining-status" class="status"></div>
+  </section>
+
+  <!-- BLOCKCHAIN PAGE -->
+  <section id="page-chain" class="page">
+    <h2>Blockchain</h2>
+    <div id="blockchain" class="chain-container"></div>
+    <button id="btn-add-block" class="mine">Add Block</button>
+  </section>
+
+  <!-- ECC PAGE -->
+  <section id="page-ecc" class="page">
+    <h2>ECC Digital Signature</h2>
+
+    <button id="btn-generate-key">Generate Key Pair</button>
+
+    <label>Public Key:</label>
+    <textarea id="ecc-public" rows="3"></textarea>
+
+    <label>Private Key:</label>
+    <textarea id="ecc-private" rows="3"></textarea>
+
+    <label>Pesan:</label>
+    <textarea id="ecc-message" rows="3"></textarea>
+
+    <button id="btn-sign">Sign Message</button>
+
+    <label>Signature:</label>
+    <textarea id="ecc-signature" rows="3" readonly></textarea>
+
+    <button id="btn-verify">Verify Signature</button>
+    <div id="ecc-verify-result" class="output"></div>
+  </section>
+
+  <!-- CONSENSUS PAGE -->
+  <section id="page-consensus" class="page">
+    <h2>Simulasi Konsensus</h2>
+
+    <div class="wallets">
+      <div class="wallet">
+        <h3>User A</h3>
+        <div>Saldo: <span id="saldo-A">100</span></div>
+        <label>Penerima:</label>
+        <select id="receiver-A">
+          <option value="B">User B</option>
+          <option value="C">User C</option>
+        </select>
+        <label>Jumlah:</label>
+        <input id="amount-A" type="number" value="10" />
+        <button id="send-A">Kirim</button>
+      </div>
+
+      <div class="wallet">
+        <h3>User B</h3>
+        <div>Saldo: <span id="saldo-B">100</span></div>
+        <label>Penerima:</label>
+        <select id="receiver-B">
+          <option value="A">User A</option>
+          <option value="C">User C</option>
+        </select>
+        <label>Jumlah:</label>
+        <input id="amount-B" type="number" value="10" />
+        <button id="send-B">Kirim</button>
+      </div>
+
+      <div class="wallet">
+        <h3>User C</h3>
+        <div>Saldo: <span id="saldo-C">100</span></div>
+        <label>Penerima:</label>
+        <select id="receiver-C">
+          <option value="A">User A</option>
+          <option value="B">User B</option>
+        </select>
+        <label>Jumlah:</label>
+        <input id="amount-C" type="number" value="10" />
+        <button id="send-C">Kirim</button>
+      </div>
+    </div>
+
+    <label>Mempool:</label>
+    <textarea id="mempool" rows="3"></textarea>
+
+    <button id="btn-mine-all">Mine Semua</button>
+    <button id="btn-verify-consensus">Verify</button>
+    <button id="btn-consensus">Consensus</button>
+
+    <h3>Blockchain Tiap User</h3>
+    <div id="chain-A"></div>
+    <div id="chain-B"></div>
+    <div id="chain-C"></div>
+  </section>
+
+  <!-- ABOUT ME PAGE -->
+  <section id="page-about" class="page">
+    <h2>About Me</h2>
+    <div class="about-box">
+      <h3>Nama Anda</h3>
+      <p><b>Role:</b> …</p>
+      <p><b>Keahlian:</b></p>
+      <ul>
+        <li>Blockchain / Web3</li>
+        <li>Web Development</li>
+        <li>Cybersecurity</li>
+      </ul>
+
+      <p><b>Deskripsi Singkat:</b></p>
+      <p>
+        Tulis biografi singkat Anda di sini. Bisa berisi ketertarikan,
+        proyek yang pernah dibuat, dan tujuan belajar.
+      </p>
+    </div>
+  </section>
+
+  <!-- SCRIPTS -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/elliptic/6.5.4/elliptic.min.js"></script>
+  <script src="app4.js"></script>
+
+  <!-- TAB SWITCHER -->
+  <script>
+    document.querySelectorAll("[data-tab]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+        document.querySelector("#page-" + btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    document.querySelectorAll(".dropdown-content button").forEach(b => {
+      b.addEventListener("click", () => {
+        document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+        document.querySelector("#page-" + b.dataset.tab).classList.add("active");
+      });
+    });
+
+    setInterval(() => {
+    const now = new Date();
+    const options = { weekday: "long", year: "numeric", month: "long", day: "numeric", hour: "2-digit", minute: "2-digit", second: "2-digit" };
+    document.getElementById("home-time").textContent = now.toLocaleDateString("id-ID", options);}, 1000);
+
+  </script>
+
+</body>
+</html>
